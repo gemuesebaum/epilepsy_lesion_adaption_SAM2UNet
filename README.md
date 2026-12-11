@@ -8,21 +8,6 @@ The repository contains the full pipeline: data download, preprocessing, trainin
 
 ---
 
-## Summary of findings
-
-**FCD lesion detection is an ill-posed problem.** FCD Type II lesions are subtle, and up to 30% of them are missed during conventional visual assessment of the MRI. Their boundaries are poorly defined, so the ground truth itself is uncertain: the training masks are consensus annotations by two neuroradiologists, and the external test set only provides *resection* masks. A resection mask is larger than the lesion and often fragmented. The labels the model learns from and the labels it is evaluated against are therefore both noisy approximations of the true lesion.
-
-**SAM2-UNet is fundamentally a 2D model.** The encoder was pretrained on natural RGB images. MRI volumes therefore have to be fed slice by slice, and the network never sees the full three-dimensional anatomy. The most context we could give it is a 2.5D input: a slice stacked with its two neighbours in place of the RGB channels. 2.5D models consistently outperformed the 2D baseline. Together with prior work, in which 3D models achieved the best balance between sensitivity and specificity, this supports our view that **volumetric 3D context is essential for this task** and that a 2D architecture is a structural limitation.
-
-**Further observations:**
-- **Sensitivity vs. specificity:** every model showed the trade-off that is common in the FCD literature. Averaging the axial, coronal and sagittal models increased specificity but cost sensitivity.
-- **Domain shift:** performance dropped clearly on the external multi-site test set (IDEAS). The most likely cause is the small, single-scanner training cohort. Data augmentation could not compensate for it.
-- **No baseline:** no baseline (e.g. a 3D nnU-Net) was trained under identical conditions. We therefore cannot say how much of this behaviour is specific to SAM2-UNet.
-
-**Takeaway:** a strong 2D foundation model is not a drop-in solution for subtle 3D lesion segmentation. Promising next steps are 3D foundation-model-based architectures, multi-site training data and test sets with precise lesion annotations.
-
----
-
 ## Data
 
 No data is included in this repository. Both datasets are public on OpenNeuro:
