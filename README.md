@@ -4,7 +4,11 @@ Lab project, Visualization and Medical Image Analysis (WiSe 2025/26), University
 
 This repository adapts **SAM2-UNet** (Xiong et al.) to the automatic segmentation of **Focal Cortical Dysplasia (FCD) Type II** lesions in brain MRI. SAM2-UNet is a U-shaped segmentation network that uses the pretrained hierarchical SAM2 image encoder as its backbone. It was chosen because it performs well on camouflaged object detection, a task that is conceptually close to FCD detection: in both cases the target barely stands out from its surroundings.
 
-The repository contains the full pipeline: data download, preprocessing, training (2D and 2.5D), inference with post-processing, and subject-wise evaluation. The full write-up is in [`report/SemLabStyle/report.pdf`](report/SemLabStyle/report.pdf).
+The repository contains the full pipeline: data download, preprocessing, training (2D and 2.5D), inference with post-processing, and subject-wise evaluation.
+
+## Findings
+
+The findings can be read in the [lab report (PDF)](report/SemLabStyle/report.pdf).
 
 ---
 
