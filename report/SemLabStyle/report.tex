@@ -1,0 +1,942 @@
+% --------------------------------------------------
+% Author guideline and sample document for EG publication using LaTeX2e input
+% D.Fellner, v1.13, Nov 13, 2007
+
+\documentclass{egpubl}
+% depending on seminar or lab, pick the corresponding package
+%\usepackage{seminar}
+\usepackage{lab}
+
+% -- for  Annual CONFERENCE
+% \ConferenceSubmission % uncomment for Conference submission
+% \ConferencePaper      % uncomment for (final) Conference Paper
+% \STAR                 % uncomment for STAR contribution
+% \Tutorial             % uncomment for Tutorial contribution
+% \ShortPresentation    % uncomment for (final) Short Conference Presentation
+%
+% -- for  CGF Journal
+% \JournalSubmission    % uncomment for submission to Computer Graphics Forum
+% \JournalPaper         % uncomment for final version of Journal Paper
+%
+% -- for  CGF Journal: special issue
+% \SpecialIssueSubmission    % uncomment for submission to Computer Graphics Forum, special issue
+% \SpecialIssuePaper         % uncomment for final version of Journal Paper, special issue
+%
+% -- for  EG Workshop Proceedings
+% \WsSubmission    % uncomment for submission to EG Workshop
+ \WsPaper         % uncomment for final version of EG Workshop contribution
+%
+ \electronicVersion % can be used both for the printed and electronic version
+
+% !! *please* don't change anything above
+% !! unless you REALLY know what you are doing
+% ------------------------------------------------
+
+% for including postscript figures
+% mind: package option 'draft' will replace PS figure by a filename within a frame
+\ifpdf \usepackage[pdftex]{graphicx} \pdfcompresslevel=9
+\else \usepackage[dvips]{graphicx} \fi
+
+\PrintedOrElectronic
+
+% prepare for electronic version of your document
+\usepackage{t1enc,dfadobe}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{egweblnk}
+\usepackage{cite}
+\usepackage{float}
+
+
+% For backwards compatibility to old LaTeX type font selection.
+% Uncomment if your document adheres to LaTeX2e recommendations.
+% \let\rm=\rmfamily    \let\sf=\sffamily    \let\tt=\ttfamily
+% \let\it=\itshape     \let\sl=\slshape     \let\sc=\scshape
+% \let\bf=\bfseries
+
+% end of prologue
+
+% ----------------------------------------------
+% Based on
+% EG author guidelines plus sample file for EG publication using LaTeX2e input
+% D.Fellner, v2.02, Jan 25, 2017
+
+
+\title[Evaluation of SAM2-UNet for Focal Cortical Dysplasia Type II Lesion Segmentation]%
+    {Evaluation of SAM2-UNet for Focal Cortical Dysplasia Type II Lesion Segmentation}
+
+% for anonymous conference submission please enter your SUBMISSION ID
+% instead of the author's name (and leave the affiliation blank) !!
+\author[Paul Korte]
+{\parbox{\textwidth}{\centering Paul Korte
+        \\
+% For Computer Graphics Forum: Please use the abbreviation of your first name.
+{\parbox{\textwidth}{\centering University of Bonn, Department of Computer Science}
+}
+}}
+% ------------------------------------------------
+
+% if the Editors-in-Chief have given you the data, you may uncomment
+% the following five lines and insert it here
+%
+% \volume{36}   % the volume in which the issue will be published;
+% \issue{1}     % the issue number of the publication
+% \pStartPage{1}      % set starting page
+
+
+%-------------------------------------------------
+\begin{document}
+
+% uncomment for using teaser
+% \teaser{
+%  \includegraphics[width=\linewidth]{eg_new}
+%  \centering
+%   \caption{New EG Logo}
+% \label{fig:teaser}
+%}
+
+\maketitle
+%-------------------------------------------------
+\begin{abstract}
+  Focal cortical dysplasia (FCD) is a major cause of drug-resistant epilepsy,
+  and surgical resection relies on accurate segmentation and localization of these
+  lesions. While detection is commonly performed via magnetic resonance imaging,
+  lesion appearance is subtle and FCD-positive cases are frequently missed during
+  standard clinical assessment, motivating the investigation of automatic segmentation
+  methods. In this study, we evaluate the Segment Anything Model 2-UNet (SAM2-UNet),
+  a U-shaped segmentation network that employs the hierarchical SAM2 backbone as its
+  encoder, for the task of FCD Type II segmentation. SAM2-UNet has shown
+  state-of-the-art performance on camouflaged object detection -- a task conceptually
+  similar to FCD detection, as both involve identifying targets that are poorly
+  distinguishable from their surroundings -- making it a promising candidate for
+  this application. The model was trained on a single-site dataset containing 85
+  FCD Type II cases and 85 healthy controls with corresponding segmentation masks,
+  and evaluated externally on the IDEAS dataset containing 34 FCD Type II cases and
+  83 healthy controls with corresponding resection masks. Models using 2.5D input
+  consistently outperformed their 2D counterparts, supporting the importance of spatial
+  context for this task. However, substantial performance degradation was observed on
+  the external test set, likely attributable to domain shift arising from single-site
+  training data. Future work should prioritize multi-site, multi-scanner datasets to
+  address generalization, and further investigate 3D foundation model-based architectures
+  given the consistent benefit of spatial context observed across all models.
+
+\end{abstract}  
+
+
+\section{Introduction}
+
+Focal cortical dysplasia (FCD) describes a congenital malformation of the cerebral cortex
+and represents a major category of epileptogenic lesions in both adults and children~\cite{Urbach2021, Blumcke2017}.
+FCDs can be categorized into three main types, with several subtypes~\cite{Urbach2021}. Type I lesions are
+generally characterized by abnormal neuronal arrangements in the cortex, a disruption of
+the normal six-layered cortical architecture, or a combination of both. Type II lesions
+are the most common form of FCD and are characterized by malformed cortical layering and
+distinct cellular abnormalities. Type III FCD lesions are defined not primarily by the
+malformation itself, but by their occurrence adjacent to another principal lesion~\cite{Urbach2021, Blumcke2017}. 
+
+Due to their strong association with epileptic seizures, FCD lesions are often targeted
+for surgical resection to reduce or alleviate seizure burden, particularly in drug-resistant
+cases~\cite{MultiFCDSeg, HistoChildren, Blumcke2017}. Depending on lesion type, surgical intervention leads to freedom from disabling
+seizures in 51.9\% to 67.4\% of patients at five-year follow-up~\cite{Lamberink2020}.
+
+Consequently, the success of such interventions hinges on accurate and reliable
+identification of the lesion location~\cite{Tassi2002, Blumcke2017}.
+Magnetic resonance imaging (MRI) is the most common imaging modality used to
+diagnose and localize FCDs, often complemented by electroencephalography (EEG),
+and histological validation \cite{Guerrini2015, Tassi2002, Blumcke2017}. Although lesions can
+be identified using MRI, their imaging characteristics are notoriously subtle and
+remain challenging to detect~\cite{Urbach2021}. Among the most indicative MRI features are
+cortical thickening, blurring of the gray–white matter junction, and signal
+abnormalities within the underlying white matter~\cite{Urbach2021}. Due to these subtle
+presentation patterns, FCD lesions remain undetected in up to 30\% of cases during
+conventional visual assessment, highlighting a strong need for reliable detection
+methodologies to support clinical and presurgical decision-making~\cite{MultiFCDSeg}.
+
+To address this need, several machine learning models for automatic FCD detection
+and segmentation have been proposed over the past decade. However, accurate
+segmentation and reliable detection remain
+challenging, particularly given the subtlety of FCD lesions~\cite{MultiFCDSeg}.
+
+\subsection{Present Challenges}
+While several machine learning models for epileptic lesion segmentation exist,
+such as MAP18~\cite{David2021}, MELD~\cite{Spitzer2022}, deepFCD~\cite{Gill2021},
+and 2D and 3D nnUNets~\cite{MultiFCDSeg}, their performance still leaves room for
+improvement~\cite{MultiFCDSeg}. In practice, models tend to show a trade-off between
+sensitivity and specificity. For example, when evaluated on an external
+cohort~\cite{MultiFCDSeg}, the deepFCD model detected 82\% of lesions but showed zero
+specificity, predicting lesions in all healthy controls. In contrast, 2D and 3D nnUNet
+models demonstrate high specificity, reaching 95\% and 88\% on healthy controls respectively,
+but fail to detect 87\% and 45\% of lesions~\cite{MultiFCDSeg}. These results highlight
+the substantial potential for improvement in automated FCD lesion detection, particularly
+in achieving a better balance between sensitivity and specificity.
+
+With the rise of transformer-based large language models
+~\cite{GPT3}, the development
+of vision transformer models and large-scale vision foundation models has gained
+traction~\cite{SAM2, DINOv2}. These models are trained on massive amounts of image data,
+enabling them to learn rich feature representations that are transferable to a
+wide range of vision tasks~\cite{SAM2, Xiong_2026, MedSAM2}. As a result, vision transformer foundation
+models are now widely applied in both medical imaging and general computer vision
+tasks~\cite{Xiong_2026, MedSAM2}. In several applications, vision transformer-based models have
+demonstrated performance improvements over conventional convolution-based
+architectures~\cite{Xiong_2026, MedSAM2}.
+
+While traditional FCD detection methods relied primarily on feature extraction
+using feedforward~\cite{David2021, Spitzer2022} or convolutional~\cite{MultiFCDSeg, Gill2021} neural networks,
+FCD lesion segmentation represents an interesting target for studying the
+applicability and performance of segmentation models based on vision foundation
+models. Architectures such as the Segment Anything Model 2–UNet (SAM2-UNet),
+which uses the transformer-based pre-trained hierarchical backbone of SAM2 as
+the encoder within a standard U-shaped segmentation architecture,
+have shown state-of-the-art performance in Salient Object Detection (SOD)
+and Camouflaged Object Detection (COD), outperforming convolution-based
+segmentation models across most tested metrics and datasets~\cite{Xiong_2026}.
+
+COD in particular shares a conceptual similarity with FCD detection: both tasks
+involve identifying objects that are visually similar to and poorly distinguishable
+from their surrounding context~\cite{Fan_2022, Urbach2021}. The SAM2-UNet architecture therefore
+represents a promising candidate for FCD lesion segmentation. In this study,
+we assess its applicability and performance on Type II FCD, which constitutes
+the available training data~\cite{IdeasPub}.
+
+\section{Materials and Methods}
+\subsection{Datasets}
+\subsection*{Training Dataset}
+The training dataset consists of presurgically acquired MRI
+data from 85 subjects diagnosed with epilepsy and focal cortical dysplasia Type II,
+as well as 85 healthy controls.
+For each subject, T1-weighted (T1w) and T2-weighted fluid-attenuated inversion recovery (T2w-FLAIR)
+images were acquired using a 3 Tesla MRI scanner (Magnetom Trio, Siemens
+Healthineers, Erlangen, Germany). All MRI images were defaced prior to publication. Lesion
+masks were created by two neuroradiologists in a joint effort. One neuroradiologist
+performed the initial delineation of the lesion, and a second reviewer evaluated and
+refined the segmentation until consensus was reached. For mask creation, not only the
+published T1w and T2w-FLAIR images were used, but also additional clinical and imaging
+information. Challenging cases were discussed in a conference of experienced
+neuroradiologists. The result of this process was a single consensus mask per subject.
+The region-of-interest (ROI) masks were created in the T2w-FLAIR space. Further detailed
+information regarding the dataset can be found in the original publication~\cite{Schuch2023}
+and the OpenNeuro repository~\cite{OpenneuroBonn}.
+
+
+\subsection*{Test Dataset}
+
+Model evaluation was conducted using subjects from the Imaging Database for Epilepsy
+Surgery (IDEAS)~\cite{IdeasPub}. This dataset contains MRI images from 442 subjects with drug-refractory
+focal epilepsy who underwent neurosurgical resection, as well as 100 healthy controls.
+For each subject, a preoperative T1w image is available; and for most cases,
+a T2-weighted FLAIR image was acquired during the same session. MRI images were acquired
+using two 3 Tesla General Electric (GE) scanners. Resection masks were generated for 433
+of the 442 subjects with available postoperative imaging. Mask generation followed a
+three-step process: First, FastSurfer~\cite{Henschel_2020} was used to identify the relevant brain region
+and lobe in which the resection occurred; second, postoperative MRI images were coregistered
+with the preoperative T1w images; third, the ATROPOS classification algorithm~\cite{Avants2014} was applied
+to detect inconsistencies in the registered images to identify the resected region.
+The proposed resection masks were then manually reviewed and refined. 
+Unlike the training dataset, where ROI masks were created in T2w-FLAIR 
+space, resection masks are provided in T1w space. From this dataset,
+we selected all subjects with Type II FCD, available resection masks, and both T1w and
+T2w-FLAIR images. Additionally, all healthy controls with both T1w and T2w-FLAIR images
+were included. This results in 34 subjects that have epilepsy and a FCD Type II lesion
+and 83 healthy controls. Further detailed information regarding the dataset can be found
+in the original publication~\cite{IdeasPub} and the OpenNeuro repository~\cite{OpenneuroIdeas}.
+
+\subsection{Preprocessing}
+All MRI volumes underwent the same preprocessing pipeline.
+First, MRI images were canonicalized to right-anterior-superior (RAS)
+orientation. Second, brain tissue was extracted and the skull was
+removed to obtain images focused on the tissue of interest. Third,
+T2w-FLAIR images and the ROI mask were co-registered to the T1w
+images and resampled to achieve isotropic voxel spacing of 1~mm.
+For the test dataset, registration of the ROI masks was not required,
+as they were already provided in T1w space. Fourth, the mean and
+standard deviation of voxel intensities were computed over brain
+tissue voxels only. These parameters were then used on the fly
+during training to apply z-score normalization to each corresponding
+slice, with background voxels outside the brain mask set to zero.
+Finally, volumes were cropped to a tight bounding box around the
+brain tissue to reduce the amount of background.
+
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/sam2unet.jpg}
+    \caption{Illustration of the SAM2-UNet architecture. Reproduced from~\cite{Xiong_2026}.}
+    \label{fig:sam2unet}
+\end{figure*}
+
+
+\subsection{Model Architecture}
+
+The investigated SAM2-UNet model is a U-shaped segmentation architecture
+that consists of four central components defining the core of the network~\cite{Xiong_2026}.
+A schematic overview of the architecture is shown in Fig. 1.
+
+\subsubsection*{Encoder}
+
+The encoder of the SAM2-UNet utilizes the SAM2-pretrained Hiera backbone.
+The Hiera encoder is hierarchical in nature and outputs features at multiple scales,
+enabling its integration into U-shaped architectures. The model produces four
+multi-resolution feature maps, ranging from high-resolution, fine-grained details
+to low-resolution, high-level semantic representations~\cite{Xiong_2026}.
+
+\subsubsection*{Adapters}
+
+To enable parameter-efficient fine-tuning while keeping the Hiera
+backbone frozen, trainable adapters are inserted before each encoder block of the Hiera encoder.
+The input is passed through two parallel branches: the frozen feed-forward network 
+of the Hiera backbone and the trainable adapter. The adapter first downsamples the
+input features, applies a GELU activation function, and then upsamples the features
+back to the original input dimension, followed by another GELU activation function.
+The output of the adapter block is then added to the output of the frozen feed-forward network~\cite{Xiong_2026}.
+
+\subsubsection*{Receptive Field Blocks}
+
+The feature maps generated by the Hiera backbone are passed through receptive field blocks prior to the decoder.
+These blocks split the feature signal into four parallel branches that apply convolutional
+operations at different scales, using varying kernel sizes and dilation rates
+(from smaller to larger). This design enriches the extracted features and enlarges the
+effective receptive field of the network~\cite{liu2018receptivefieldblocknet}. The outputs
+of all branches are then fused and projected to 64 channels using 1$\times$1
+convolutions~\cite{Xiong_2026}.
+
+\subsubsection*{Decoder}
+
+The mask decoder is based on upsampling and convolutional operations and follows a U-shaped
+design. Lower-resolution embeddings are progressively upsampled and combined with the
+corresponding higher-resolution embeddings. The resulting embeddings are passed through two
+consecutive blocks, each consisting of a convolution, batch normalization, and ReLU activation.
+The network employs three decoder stages to produce segmentation masks at three different
+resolution levels, enabling deep supervision during training by comparing each intermediate
+output with the ground-truth mask~\cite{Xiong_2026}.
+
+\subsubsection*{Loss Function}
+
+
+Since initial experiments using the original combined BCE and Intersection over Union
+loss~\cite{Xiong_2026} led to poor convergence, predominantly resulting in empty predictions,
+we adopted the loss function from nnU-Net v2~\cite{nnUNetv2}.
+Specifically, we employed a combination of Dice (DSC) loss and binary cross-entropy (BCE)
+loss, where for the BCE component gradients were propagated only for the 10\% of pixels with
+the highest loss values. Additionally, deep supervision was applied following an nnU-Net–like
+weighting scheme~\cite{nnUNetv2}, where higher-resolution
+outputs were assigned larger loss weights than lower-resolution outputs. The loss computed from the
+lowest-resolution output was excluded from the overall loss.
+
+\subsection{Model Training}
+
+We trained our models exclusively on T2w-FLAIR images, as initial experiments suggested a weaker training
+signal when using T1w images. Each model was trained with a batch size of 12, a learning rate of 0.0001,
+and a weight decay of 0.01 for 20 epochs using cosine learning rate decay. All models were trained on
+either an NVIDIA A40 or A100 GPU provided by the Bender compute cluster of the University of Bonn.
+Training time per model was approximately 2–3 hours.
+
+Since the model expects a three-channel RGB input, the MRI data were adapted accordingly. For the 2D
+approach, a single slice was randomly sampled across all training volumes and repeated three times to
+match the required three-channel input. The in-plane input dimension was fixed to 224$\times$224 pixels 
+using padding or cropping within the augmentation pipeline, depending on the sampled slice dimensions.
+
+Results from~\cite{MultiFCDSeg} indicate that FCD segmentation benefits substantially from larger three-dimensional
+context, which motivated us to investigate a 2.5D training approach. As SAM2-UNet is originally designed
+for 2D RGB images, full 3D input is not feasible, making the 2.5D approach the maximum spatial context
+that can be incorporated during training and inference. For the 2.5D approach, a central slice was sampled
+and combined with its two neighboring slices to construct a three-channel input. For terminal slices, the
+edge slice was repeated to maintain the required input dimensionality.
+
+Models using the 2D approach were trained on axial slices only. For the 2.5D approach, separate models
+were trained for each anatomical plane (axial, coronal, and sagittal). A 2.5D multi-view strategy was
+additionally investigated, in which three models were trained independently, each on slices from a 
+different anatomical plane, and the final prediction was obtained by averaging the predicted output
+probability maps across all three models.
+
+To mitigate class imbalance, ROI-containing slices were oversampled to achieve a balanced slice distribution,
+with approximately 50\% of slices containing ROI and 50\% without.
+
+For hyperparameter optimization, we employed a stratified subject-wise 80/20 split of the training data.
+The validation set was used to guide the selection of the learning rate, weight decay, number of epochs, and
+the composition of the data augmentation pipeline. Our augmentation strategy was conceptually inspired by the
+nnU-Net v2 framework~\cite{nnUNetv2}. The pipeline was first implemented to closely resemble the nnU-Net v2 augmentation scheme
+and iteratively refined to maximize segmentation performance on the validation fold.
+The final pipeline included rotation, translation, mirroring, intensity shifts, contrast adjustments,
+bias field simulation, Gaussian noise, and random patch shuffling. Exact parameter settings are provided
+in our GitLab repository.
+
+To ensure robustness, final evaluation was conducted across five independent stratified subject-wise 80/20 splits.
+
+\subsection{Postprocessing}
+All output probability maps were thresholded at 0.5 to obtain binary segmentations,
+with the threshold selected based on validation performance. After obtaining the
+predicted binary segmentation masks, a morphological closing operation was applied
+using a spherical structuring element with a radius of 5 voxels to connect neighboring
+components. Holes within connected components were then filled, and connected components
+smaller than 150 voxels were removed. Both the radius of the structuring element and the
+minimum component size were tuned on the same validation fold used for hyperparameter optimization.
+
+\subsection{Evaluation Metrics}
+
+The evaluation metrics were adopted from~\cite{MultiFCDSeg} and are divided
+into three categories: voxel-based, cluster-based, and subject-wise metrics.
+The categories capture performance at different levels of granularity, from
+individual voxels to lesion clusters and whole subjects.
+
+
+\subsection*{Validation set Metrics}
+
+Voxel-based metrics are computed directly across individual voxels.
+On the validation set, we report micro-Dice and macro-Dice coefficients.
+Micro metrics aggregate all voxels across subjects, giving higher weight
+to larger lesions, whereas macro metrics compute the score per subject
+and then average across subjects, treating each subject equally.
+We additionally report the empty prediction rate: the
+proportion of FCD-positive cases for which the model produced no ROI
+prediction.
+
+Cluster-based metrics evaluate the correspondence between
+predicted clusters and ground-truth ROI clusters.
+A predicted cluster is considered to correctly pinpoint a region
+of interest if its center of mass lies within the ground-truth ROI mask.
+Furthermore, a predicted cluster is considered to detect a lesion
+if a tight bounding box around the ground-truth cluster and the predicted
+cluster achieves a Dice score greater than 0.22. This threshold,
+adopted from~\cite{Walger2024}, reflects the uncertainty in FCD detection observed
+among human raters. Cluster-based metrics assess how well the
+model identifies and localizes lesions at the lesion level rather than individual
+voxels. We report cluster precision, cluster recall, and F1
+score, which is the harmonic mean of precision and recall,
+using the detection and pinpointing criterion described above.
+
+Subject-wise metrics summarize model performance per individual.
+These include detection rate, pinpointing rate, and specificity.
+A subject is considered detected if at least one predicted cluster
+satisfies the Dice score threshold with a ground-truth cluster.
+A subject is considered pinpointed if any predicted cluster’s center
+of mass falls within a ground-truth cluster. Specificity is
+calculated using healthy controls: a subject is considered a true
+negative if no voxel is predicted as ROI.
+
+
+\subsection*{Test set Metrics}
+
+For the test set, resection masks were used as ground truth.
+These masks do not delineate exact lesion boundaries but instead
+cover the entire resected region, typically encompassing the lesion,
+a surgical margin, and sometimes adjacent tissue. As a result,
+overlap-based metrics such as Dice are subject to size bias~\cite{MaierHein2024}
+and are therefore not reported. Instead, we focused on
+precision-based and localization-based metrics.
+
+Voxel-based metrics comprised precision and false discovery rate,
+both reported at micro- and macro-level.
+
+For cluster-based metrics, the detection criterion was omitted due
+to the size bias of bounding-box Dice against large resection masks.
+We instead focused solely on the pinpointing criterion, reporting
+cluster-level precision, sensitivity, and F1 score.
+
+At the subject level, the detection rate was omitted for the same reason,
+and only the pinpointing rate and specificity are reported.
+
+\subsection{Statistical analysis}
+
+To ensure robustness, all models were evaluated across five
+independent stratified subject-wise 80/20 splits.
+For each metric, the mean and 95\% confidence interval were
+computed across the five splits and reported throughout.
+
+
+\section{Implementations}
+
+This project's software implementation comprises three main components: preprocessing,
+training, and evaluation. The Nipype~\cite{nipype} library was used as the central backbone
+of the preprocessing pipeline, defining a workflow graph that takes T1w, T2w-FLAIR,
+and ROI masks as input and outputs fully preprocessed MRI volumes, corresponding masks,
+and additional metadata.
+
+To validate successful preprocessing, we implemented functions that generate visualizations
+of each subject’s preprocessing workflow by displaying central slices of the volume at each
+preprocessing step. Slices were extracted in the axial, coronal, and sagittal planes to
+enable systematic visual inspection of spatial alignment and cropping. For quality control,
+one PDF file was generated per subject documenting all preprocessing stages. In addition,
+a global summary PDF containing visualizations of all subjects was created to verify correct
+co-registration between imaging modalities and overall preprocessing consistency.
+
+For the individual preprocessing steps, HD-BET~\cite{hd-bet} was used for brain extraction.
+Orientation canonicalization, resampling, and cropping were performed using the NiBabel~\cite{nibabel},
+ANTs~\cite{ants}, and MONAI~\cite{monai} libraries, respectively. We also implemented
+a function to split data into training and validation fold using a 
+stratified subject-wise split.
+
+The SAM2-UNet model architecture was used as provided, no modifications were made to it.
+The training loop itself was heavily adapted: we implemented the loss function as described
+in the methods section, as well as extensive monitoring of both
+training and validation performance, which was used to iteratively tune hyperparameters.
+The loss function was implemented using PyTorch~\cite{pytorch}. For evaluation, we relied heavily on the
+MONAI and PyTorch libraries to compute performance metrics, and used TensorBoard~\cite{tensorflow} to
+automatically track and visualize them throughout training.
+
+Finally, we implemented an evaluation pipeline consisting of three components: an inference
+class that handles prediction on trained models, supporting 2D, 2.5D single-view, and 2.5D
+multi-view predictions; a metric computation class that generates predicted segmentation masks
+via the inference class and computes the metrics outlined in the methods section; and an
+aggregation class that combines results across multiple trained models to compute variance
+and confidence interval statistics, with an additional class that converts these results into
+LaTeX tables with configurable metric selection. The core functionality of these classes was
+implemented using the PyTorch and MONAI libraries.
+
+The three components were roughly comparable in complexity and development effort.
+The most time-consuming challenge was determining an appropriate
+loss function. The loss used by the original SAM2-UNet consistently led to trivial predictions of
+mostly background, even when ROI-containing slices were oversampled to constitute 90\% of all training slices. This was likely
+caused by the strong remaining class imbalance and the resulting gradient domination by background
+pixels. Since models trained during these early trials predicted background for nearly all slices,
+those runs were excluded from the final evaluation. 
+
+Standard data science libraries like pandas~\cite{pandas},
+NumPy~\cite{numpy}, and Matplotlib~\cite{matplotlib} were used throughout the project.
+
+
+
+
+\subsection*{Code and Data Availability}
+The code for the implementations described above is available in our
+publicly accessible GitLab repository: ~\httpAddr{gitlab.uni-bonn.de/s6plkort/epilepsy_lesion_adaption_sam2unet}.
+CSV files containing evaluation results and the final LaTeX tables can
+also be found there. Due to their large size, preprocessed data and model
+checkpoints are not included in the repository but are available upon request,
+from the author: ~\MailTo{s6plkort@uni-bonn.de}.
+
+\section{Results}
+
+We report evaluation results in two stages. First, we compare a 2D axial baseline
+against the 2.5D axial model to assess the benefit of additional spatial context.
+Second, we compare 2.5D models across slice orientations and a multi-view ensemble
+to investigate the effect of plane selection. Our trained models are referred to
+by the slice orientation and input dimensionality (2D or 2.5D). For example, the
+2D-axial model refers to the SAM2-UNet trained on axial slices using a 2D input
+configuration.
+
+\begin{table*}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\caption{Validation set performance: 2D vs. 2.5D axial models.}
+\label{tab:val_2d_2.5d}
+\begin{tabular}{llcccc}
+\toprule
+Level & Metric & 2D-axial & 2.5D-axial \\
+\midrule
+\multirow{3}{*}{Voxel} & Empty & 29.4\% [11.5-47.3\%] & 24.7\% [11.6-37.8\%] \\
+ & Micro-DSC & 0.33 [0.18-0.49] & 0.38 [0.21-0.55] \\
+ & Macro-DSC & 0.16 [0.10-0.22] & 0.23 [0.19-0.27] \\
+\midrule
+\multirow{2}{*}{Cluster} & Number/subject Predicted & 1.56 [0.97-2.16] & 1.38 [0.70-2.05] \\
+& Number/subject GT & 1.18 [1.04-1.31] & 1.18 [1.04-1.31] \\
+\midrule
+\multirow{3}{*}{Cluster-Detection} & Precision & 0.22 [0.12-0.32] & 0.36 [0.20-0.52] \\
+ & Sensitivity & 0.28 [0.14-0.43] & 0.38 [0.29-0.48] \\
+ & F1 score & 0.24 [0.13-0.36] & 0.37 [0.24-0.49] \\
+\midrule
+\multirow{3}{*}{Cluster-Pinpointing} & Precision & 0.24 [0.18-0.31] & 0.47 [0.32-0.62] \\
+ & Sensitivity & 0.32 [0.20-0.45] & 0.48 [0.42-0.55] \\
+ & F1 score & 0.27 [0.18-0.36] & 0.47 [0.38-0.56] \\
+\midrule
+\multirow{3}{*}{Subject} & Detection rate & 32.9\% [17.8-48.1\%] & 44.7\% [36.4-53.0\%] \\
+ & Pinpointing rate & 37.6\% [23.4-51.9\%] & 56.5\% [49.9-63.0\%] \\
+ & Specificity & 71.8\% [60.9-82.6\%] & 83.5\% [71.5-95.5\%] \\
+\bottomrule
+\end{tabular}
+\\[4pt]
+\begin{minipage}{\textwidth}
+\centering
+{\footnotesize DSC: Dice similarity coefficient. GT: Ground Truth.
+Values in brackets denote 95\% confidence intervals.\\
+Missing confidence intervals indicate zero variance across splits.}
+\end{minipage}
+\end{table*}
+
+As shown in Table 1, the 2.5D axial model outperformed the 2D baseline across
+all reported metrics on the validation set, supporting the hypothesis that
+additional spatial context improves lesion detection.
+However, overall performance remains modest, with the 2.5D
+axial model achieving a Micro-DSC of 0.38 and a Macro-DSC of 0.23.
+At the cluster level, the 2.5D model achieved a pinpointing sensitivity of
+0.48 and a precision of 0.47, indicating that approximately half of the
+ground truth lesion clusters were correctly localized while roughly half of
+the predicted clusters did not correspond to a true lesion. At the detection
+level, the model achieved a sensitivity of 0.38 and a precision of 0.36, notably
+lower than the corresponding pinpointing scores, consistent with the stricter
+spatial overlap requirement of the detection criterion. At the subject level,
+the model successfully pinpointed at least one lesion in 56.5\% of patients,
+meaning that in 43.5\% of cases no lesion was localized. These results reflect
+the inherent difficulty of FCD lesion segmentation. Based on these findings, we
+focused subsequent experiments on the 2.5D framework.
+
+
+\begin{table*}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\caption{Validation set performance: 2.5D models across orientations and multi-view ensemble.}
+\label{tab:val_planes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Level & Metric & 2.5D-Axial & 2.5D-Coronal & 2.5D-Sagittal & 2.5D-Multiview \\
+\midrule
+\multirow{3}{*}{Voxel} & Empty & 24.7\% [11.6-37.8\%] & 18.8\% [15.6-22.1\%] & 30.6\% [24.5-36.7\%] & 49.4\% [39.6-59.2\%] \\
+ & Micro-DSC & 0.38 [0.21-0.55] & 0.38 [0.22-0.53] & 0.35 [0.19-0.51] & 0.38 [0.19-0.56] \\
+ & Macro-DSC & 0.23 [0.19-0.27] & 0.24 [0.19-0.29] & 0.22 [0.17-0.27] & 0.23 [0.17-0.29] \\
+\midrule
+\multirow{2}{*}{Cluster} & Number/subject Predicted & 1.38 [0.70-2.05] & 1.71 [1.23-2.18] & 1.15 [0.94-1.36] & 0.68 [0.25-1.12] \\
+& Number/subject GT & 1.18 [1.04-1.31] & 1.18 [1.04-1.31] & 1.18 [1.04-1.31] & 1.18 [1.04-1.31] \\
+\midrule
+\multirow{3}{*}{Cluster-Detection} & Precision & 0.36 [0.20-0.52] & 0.27 [0.23-0.30] & 0.35 [0.26-0.45] & 0.67 [0.40-0.95] \\
+ & Sensitivity & 0.38 [0.29-0.48] & 0.39 [0.24-0.55] & 0.34 [0.26-0.42] & 0.36 [0.23-0.49] \\
+ & F1 score & 0.37 [0.24-0.49] & 0.31 [0.24-0.39] & 0.35 [0.27-0.42] & 0.45 [0.33-0.57] \\
+\midrule
+\multirow{3}{*}{Cluster-Pinpointing} & Precision & 0.47 [0.32-0.62] & 0.37 [0.34-0.40] & 0.51 [0.40-0.62] & 0.81 [0.55-1.07] \\
+ & Sensitivity & 0.48 [0.42-0.55] & 0.46 [0.38-0.54] & 0.44 [0.38-0.51] & 0.40 [0.32-0.49] \\
+ & F1 score & 0.47 [0.38-0.56] & 0.41 [0.37-0.44] & 0.47 [0.40-0.54] & 0.52 [0.45-0.59] \\
+\midrule
+\multirow{3}{*}{Subject} & Detection rate & 44.7\% [36.4-53.0\%] & 45.9\% [29.2-62.5\%] & 40.0\% [32.0-48.0\%] & 42.4\% [26.5-58.2\%] \\
+ & Pinpointing rate & 56.5\% [49.9-63.0\%] & 54.1\% [44.6-63.6\%] & 51.8\% [48.5-55.0\%] & 47.1\% [38.1-56.0\%] \\
+ & Specificity & 83.5\% [71.5-95.5\%] & 87.1\% [77.5-96.6\%] & 89.4\% [78.6-100.2\%] & 100.0\% \\
+\bottomrule
+\end{tabular}
+}
+\\[4pt]
+\begin{minipage}{\textwidth}
+\centering
+{\footnotesize DSC: Dice similarity coefficient. GT: Ground Truth.
+Values in brackets denote 95\% confidence intervals.\\
+Missing confidence intervals indicate zero variance across splits.}
+\end{minipage}
+\end{table*}
+
+
+
+
+\begin{table*}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\caption{Test set performance: 2D vs. 2.5D axial models.}
+\label{tab:test_2d_2.5d}
+\begin{tabular}{llcccc}
+\toprule
+Level & Metric & 2D-Axial & 2.5D-Axial \\
+\midrule
+\multirow{5}{*}{Voxel} & Empty & 11.2\% [-2.6-24.9\%] & 8.8\% [2.0-15.7\%] \\
+ & Micro-Precision & 0.14 [0.10-0.19] & 0.19 [0.08-0.31] \\
+ & Macro-Precision & 0.29 [0.27-0.31] & 0.33 [0.28-0.39] \\
+ & Micro-FDR & 0.86 [0.81-0.90] & 0.81 [0.69-0.92] \\
+ & Macro-FDR & 0.82 [0.73-0.90] & 0.78 [0.68-0.88] \\
+\midrule
+\multirow{2}{*}{Cluster} & Number/subject Predicted & 2.87 [2.31-3.43] & 2.50 [1.74-3.26] \\
+ & Number/subject Ground Truth & 7.24 & 7.24 \\
+\midrule
+\multirow{3}{*}{Cluster-Pinpointing} & Precision & 0.17 [0.15-0.18] & 0.21 [0.17-0.26] \\
+ & Sensitivity & 0.06 [0.05-0.07] & 0.07 [0.06-0.08] \\
+ & F1 score & 0.09 [0.08-0.10] & 0.10 [0.09-0.12] \\
+\midrule
+\multirow{2}{*}{Subject} & Pinpointing rate & 45.3\% [38.7-51.9\%] & 50.0\% [44.2-55.8\%] \\
+ & Specificity & 9.2\% [1.3-17.0\%] & 14.0\% [1.1-26.9\%] \\
+\bottomrule
+\end{tabular}%
+\\[4pt]
+\begin{minipage}{\textwidth}
+\centering
+{\footnotesize FDR: false discovery rate. GT: Ground Truth. Values in brackets denote 95\% confidence intervals.\\}
+{\footnotesize Missing confidence intervals indicate zero variance across splits.}
+\end{minipage}
+\end{table*}
+
+
+
+
+\begin{table*}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\caption{Test set performance: 2.5D models across orientations and multi-view ensemble.}
+\label{tab:test_planes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Level & Metric & 2.5D-Axial & 2.5D-Coronal & 2.5D-Sagittal & 2.5D-Multiview \\
+\midrule
+\multirow{5}{*}{Voxel} & Empty & 8.8\% [2.0-15.7\%] & 11.2\% [4.2-18.2\%] & 17.1\% [9.1-25.0\%] & 43.5\% [41.9-45.2\%] \\
+ & Micro-Precision & 0.19 [0.08-0.31] & 0.20 [0.10-0.29] & 0.28 [0.12-0.44] & 0.53 [0.39-0.66] \\
+ & Macro-Precision & 0.33 [0.28-0.39] & 0.31 [0.27-0.35] & 0.36 [0.30-0.43] & 0.41 [0.39-0.43] \\
+ & Micro-FDR & 0.81 [0.69-0.92] & 0.80 [0.71-0.90] & 0.72 [0.56-0.88] & 0.47 [0.34-0.61] \\
+ & Macro-FDR & 0.78 [0.68-0.88] & 0.74 [0.57-0.91] & 0.57 [0.31-0.82] & 0.27 [0.17-0.38] \\
+\midrule
+\multirow{2}{*}{Cluster} & Number/subject Predicted & 2.50 [1.74-3.26] & 2.30 [1.60-3.00] & 2.18 [0.68-3.67] & 0.64 [0.55-0.73] \\
+ & Number/subject Ground Truth & 7.24 & 7.24 & 7.24 & 7.24 \\
+\midrule
+\multirow{3}{*}{Cluster-Pinpointing} & Precision & 0.21 [0.17-0.26] & 0.22 [0.19-0.26] & 0.27 [0.16-0.38] & 0.70 [0.61-0.79] \\
+ & Sensitivity & 0.07 [0.06-0.08] & 0.07 [0.05-0.08] & 0.07 [0.06-0.08] & 0.06 [0.06-0.06] \\
+ & F1 score & 0.10 [0.09-0.12] & 0.10 [0.08-0.12] & 0.10 [0.10-0.11] & 0.11 [0.11-0.12] \\
+\midrule
+\multirow{2}{*}{Subject} & Pinpointing rate & 50.0\% [44.2-55.8\%] & 49.4\% [37.5-61.4\%] & 48.8\% [43.3-54.4\%] & 44.1\% [41.5-46.7\%] \\
+ & Specificity & 14.0\% [1.1-26.9\%] & 19.3\% [-2.9-41.4\%] & 39.5\% [9.3-69.7\%] & 68.0\% [53.1-82.8\%] \\
+\bottomrule
+\end{tabular}%
+}
+\\[4pt]
+\begin{minipage}{\textwidth}
+\centering
+{\footnotesize FDR: false discovery rate. GT: Ground Truth. Values in brackets denote 95\% confidence intervals.\\}
+{\footnotesize Missing confidence intervals indicate zero variance across splits.}
+\end{minipage}
+\end{table*}
+
+FCD lesions vary in size, morphology, and cortical location across patients~\cite{Urbach2021}.
+Depending on lesion location and extent, different imaging planes may capture
+FCD features to varying degrees, motivating the investigation of plane-specific
+model performance. As shown in Table 2, performance across single-plane models
+is broadly similar, with Micro-DSC ranging narrowly from 0.35 to 0.38 across
+orientations. No single plane consistently outperformed the others, with small
+advantages shifting between models depending on the metric considered.
+The most notable difference is that the coronal model predicted more 
+clusters per subject than axial or sagittal, at the cost of lower precision.
+
+The multi-view ensemble, assembled by averaging predicted probabilities from all three
+single-plane models prior to thresholding, stands out more clearly from the single-plane
+models. It achieved 100\% specificity on healthy controls and a cluster-level
+pinpointing precision of 0.81, meaning that on average 81\% of predicted cluster centers were
+located within a ground truth mask. However, this gain in precision comes at the cost of
+sensitivity: the ensemble predicted no ROI in 49.4\% of FCD-positive cases,
+achieved the lowest cluster-level pinpointing sensitivity (0.40) and the lowest subject-level
+pinpointing rate (47.1\%) of all four models.
+
+
+Since validation set performance may be optimistic due to hyperparameter optimization being
+performed on this data, we additionally evaluated all trained models on a held-out test set
+to obtain an unbiased estimate of generalization performance.
+
+Unlike the validation set, the test set ground truth is derived from post-surgical resection
+masks rather than manually delineated lesion annotations. These resection masks are typically
+larger and may encompass tissue beyond the true lesion boundaries, fundamentally altering the
+interpretation of performance metrics. As a result, metrics that depend on overlap with the
+ground truth mask are not directly comparable between datasets, while ground-truth-independent
+metrics such as the empty prediction rate, number of predicted clusters per subject, and 
+subject-level specificity remain valid for cross-dataset comparison.
+
+As shown in Table 3, both the 2D and 2.5D axial models show poor generalization to the test set,
+with the 2.5D axial model retaining a slight advantage over the 2D baseline.
+Both models predict considerably more clusters per subject on the test set -- 
+2.87 and 2.50 respectively, compared to 1.56 and 1.38 on validation -- while the empty prediction 
+rate on FCD-positive cases is lower and specificity on healthy controls decreases dramatically,
+from 71.8\% and 83.5\% on validation to 9.2\% and 14.0\% respectively. This
+suggests a substantial increase in false positive predictions and weak generalization to the
+test distribution.
+
+A particularly striking degradation is observed in cluster-level pinpointing sensitivity,
+which drops from 0.48 on validation data to 0.07 on the test set for the 2.5D axial model.
+However, this decline cannot be attributed solely to poor generalization. As shown in Table 3,
+the mean number of ground truth clusters per subject on the test set is 7.24, compared to
+1.18 on the validation set. This indicates that the annotation process either resulted in
+a fragmented resection mask or introduced small spurious disconnected components as annotation
+artifacts, neither of which corresponds to a distinct lesion cluster. Since our evaluation
+pipeline treats each connected component as an independent ground truth cluster regardless
+of its size or origin -- a design choice intended to flexibly accommodate patients with
+multiple lesion foci -- fragmentation artificially inflates the number of targets that must
+be detected in cases where masks are fragmented. Consequently, cluster-level sensitivity
+and F1 score are likely biased downward and should be interpreted with caution.
+Cluster-level pinpointing precision, however, remains interpretable, as it reflects the proportion
+of predicted clusters that fall within any ground truth mask. On the test set, the 2.5D axial model
+achieves a precision of 0.21, substantially lower than on validation data (0.47), indicating a
+genuine degradation in localization accuracy despite the larger spatial extent of resection masks.
+
+Evaluation of plane-specific 2.5D models on the test set (Table 4) confirms the overall
+degradation in performance. All single-view models exhibit lower empty prediction rates
+on FCD-positive cases, higher numbers of predicted clusters per subject, and markedly
+reduced specificity compared to validation performance, indicating increased false
+positive activity across orientations. Among single-plane models, the sagittal model
+achieves the strongest overall balance, with a macro-precision of 0.36, cluster-level
+pinpointing precision of 0.27, and specificity of 39.5\%. Subject-wise pinpointing rates
+remain similar across orientations, ranging from 48.8\% to 50.0\%.
+
+As on the validation set, the 2.5D multi-view ensemble exhibits a distinct behavior.
+By averaging probability maps prior to thresholding, the ensemble suppresses many
+false positive predictions generated by individual single-view models. This is
+reflected in substantially improved micro-precision (0.53) and macro-precision
+(0.41). The average number of predicted clusters per subject and empty prediction
+rate are closer to validation levels, and specificity improves markedly to 68.0\%,
+the highest among all test-set models. However, this gain in precision and specificity
+comes at the cost of sensitivity, which is also reflected in the lowest subject-level
+pinpointing rate across all four models at 44.1\%. Given the mask fragmentation
+discussed above, the true extent of this sensitivity loss at the cluster level is
+difficult to quantify, yet the improvement in specificity and precision clearly
+represents the strongest overall test-set performance among all evaluated models.
+
+
+\section{Discussion}
+
+In~\cite{MultiFCDSeg}, the 3D nnUNet achieved the best overall trade-off
+between sensitivity and specificity among compared FCD segmentation models,
+suggesting that volumetric context is pivotal for this task. The results of
+this study support this observation: the 2.5D models outperformed the 2D
+baseline across both validation and test datasets and across all measured metrics.
+It should be noted that the 2D baseline was trained on axial slices only.
+However, given the broadly similar performance observed across 2.5D models
+trained on different anatomical planes, it is reasonable to assume that 2D
+models trained on coronal or sagittal slices would show comparable performance
+to the 2D axial baseline.
+
+Across all evaluated models, a consistent trade-off between sensitivity and
+specificity was observed, mirroring the pattern reported in the FCD detection
+literature~\cite{MultiFCDSeg}. Direct numerical comparison against existing
+models is not meaningful, as models were trained and evaluated on different
+datasets. However, the qualitative pattern is consistent: no model achieves
+both high sensitivity and high specificity simultaneously. Among the evaluated
+models, the multi-view ensemble exhibited the most distinct behavior, achieving
+the highest specificity on both validation and test sets, yet at the cost of
+sensitivity as discussed above. This demonstrates that simple probability
+averaging is not capable of improving both metrics simultaneously. While the
+optimal balance between sensitivity and specificity in FCD detection remains
+an open question, sensitivity is arguably of greater clinical importance: a
+missed lesion may leave a patient without surgical options, whereas a false
+positive can be ruled out through further clinical workup.
+
+These results also highlight two concrete directions for improvement. First,
+model performance could likely be improved by more elaborate aggregation strategies
+such as learned fusion of probability maps, rather than simple averaging. Second,
+the postprocessing pipeline relied on simple morphological operations with a fixed
+structuring element and threshold, which may not generalize well across datasets.
+More flexible approaches, such as test-time augmentation (TTA), dedicated uncertainty
+estimation, or learned false-positive elimination, could potentially improve generalization.
+
+The SAM2-UNet models exhibited substantial performance degradation on the test set, producing
+systematically more predicted clusters than on the validation data. A probable cause
+is domain shift: the training dataset was acquired at a single institution using one
+scanner~\cite{Schuch2023}, while the test set was acquired at a different institution
+using two different scanner models~\cite{IdeasPub}. Although we incorporated augmentations
+targeting scanner contrast, bias fields, intensity shifts, and random noise, data
+augmentation pipelines are inherently limited in what they can simulate. For instance,
+MRI scanner noise does not follow a Gaussian distribution, meaning Gaussian noise
+augmentation is only a coarse approximation of real acquisition variability~\cite{Gudbjartsson1995}. More broadly,
+augmentation cannot fully reproduce acquisition-specific patterns that would naturally be
+captured by a larger and more diverse multi-site dataset.
+
+An additional contributing factor is potential covariate shift between training and test data.
+With only 85 FCD-positive subjects available for training, certain lesion characteristics may
+be underrepresented, limiting the model’s ability to generalize to previously unseen lesion
+phenotypes. Test subjects may therefore differ from the training distribution in terms of
+lesion morphology, spatial extent, imaging characteristics, or associated structural
+abnormalities.
+
+Furthermore, hyperparameter optimization was performed on the validation fold of the
+training data, which may have led to overfitting to the validation distribution
+and could therefore partly explain the considerable difference between validation and
+test metrics.
+
+The very low cluster-level sensitivity on the test set is likely attributable to an
+artificially high number of ground truth clusters rather than the presence of multiple
+independent lesions. This is supported by the composition of the IDEAS dataset, which
+focuses on focal epilepsy: only five subjects underwent multilobar resections, meaning
+98.9\% of patients had a single focal resection~\cite{IdeasPub}. Based on this, one
+would expect the vast majority of subjects to have a single lesion focus, represented
+by a single contiguous ground truth cluster.
+This strongly suggests that the disproportionately high number of ground truth clusters
+per subject -- averaging 7.24 on the test set compared to 1.18 on the validation set -- is
+attributable to mask fragmentation, spurious disconnected components introduced during
+annotation, or a combination of both, none of which represent independent lesion foci.
+Since our evaluation pipeline treats each connected component as an independent ground
+truth target, these fragments -- potentially as small as a single voxel -- are incorrectly
+counted as distinct lesion clusters, artificially inflating the number of targets and 
+suppressing sensitivity. A straightforward mitigation would be to consolidate the entire 
+resection mask into a single ground truth cluster. However, further visual or quantitative 
+analysis of the test set masks would be required to validate this assumption, which was 
+not possible within the scope of this project.
+Beyond sensitivity, the resection masks introduce a second source of bias in the opposite
+direction: their larger spatial extent makes the pinpointing criterion easier to satisfy
+than it would be against precise lesion annotations, meaning that cluster-level pinpointing
+precision on the test set likely overestimates true localization performance. More broadly,
+all metrics that depend on overlap or proximity with the ground truth mask are subject to
+this upward bias, including voxel-level precision and subject-level pinpointing rate. The 
+magnitude of this bias is difficult to quantify, as the spatial relationship between
+resection masks and true lesion boundaries cannot be directly measured.
+
+
+A notable limitation of this study is the absence of a baseline comparison model trained
+and evaluated under identical conditions. As discussed above, the 3D nnUNet reported
+in~\cite{MultiFCDSeg} showed the strongest overall balance between sensitivity and
+specificity, and including it as a baseline would have allowed a direct assessment of
+whether the performance degradation on the test set is architecture-specific or reflects
+a more general generalization challenge. Due to time constraints, training a 3D nnUNet
+was not feasible within this project. The relatively small size of both the training
+and test datasets further limits the reliability of performance estimation, as reflected
+in the wide confidence intervals observed across most metrics.
+
+
+Future work should prioritize multi-site training data and larger cohorts to address the
+generalization gap identified in this study. Equally important would be the use of a test
+set with precise lesion annotations rather than resection masks, which would enable more
+interpretable and unbiased evaluation. Finally, given the consistent benefit of spatial
+context observed across models, further investigation into 3D foundation model-based
+segmentation architectures represents a promising direction for future work.
+
+\section{Conclusion}
+
+In this study, we investigated the applicability of SAM2-UNet,
+a U-shaped vision foundation model-based segmentation architecture,
+to the task of FCD Type II lesion segmentation. Across all evaluated
+models, 2.5D models consistently outperformed the 2D baseline,
+supporting the hypothesis that spatial context is beneficial for
+this task and aligning with prior findings in the FCD segmentation
+literature. The multi-view ensemble achieved the highest specificity
+among all models on both validation and test sets, however, at the
+cost of sensitivity. Substantial performance degradation was observed
+on the external test set across all models. 
+The most likely contributing factors include domain shift arising
+from single-site training data, overfitting to the validation
+distribution during hyperparameter optimization, and covariate shift
+between training and test populations, though the relative contribution
+of each cannot be determined with certainty.
+This study has several limitations. The absence of a baseline comparison
+model trained under identical conditions makes it difficult to assess
+whether the observed degradation is architecture-specific or reflects
+a more general generalization challenge. Furthermore, the use of resection
+masks as test set ground truth introduces interpretive limitations,
+as discussed above.
+Future work should prioritize multi-site, multi-scanner training data to
+reduce domain shift and improve generalization, and evaluation should
+ideally be conducted on datasets with precise lesion annotations rather
+than resection masks to enable unbiased assessment of localization
+performance. Given the consistent benefit of spatial context observed
+across all models, further investigation into 3D foundation model-based
+segmentation architectures represents a natural and promising next step.
+
+
+\section*{Acknowledgements}
+The author would like to thank Prof. Thomas Schultz and Annalena Lange
+for proposing this project and for their guidance and valuable discussions
+throughout its development. 
+The author further acknowledges the Bender compute cluster of the University
+of Bonn for providing the computational resources necessary to conduct this work.
+
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+
+The author used the following large language models throughout this project:
+ChatGPT~\cite{ChatGPT}, Claude~\cite{Claude}, and Gemini~\cite{Gemini}.
+The models were used to address code-related issues, debug errors, and
+assist with specific coding tasks. Where a model was used to generate a
+complete function, method, class, or file, the respective code carries a
+comment at the top indicating which model was used and to what extent.
+For the written text, AI tools were not used to generate content from scratch.
+The general workflow was to draft each section manually and subsequently use
+AI assistance to correct grammatical errors and improve phrasing.
+
+\bibliographystyle{eg-alpha}
+%\bibliographystyle{eg-alpha-doi}
+
+\bibliography{egbibsample}
+
+\end{document}

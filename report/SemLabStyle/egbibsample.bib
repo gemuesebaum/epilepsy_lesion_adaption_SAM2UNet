@@ -1,0 +1,613 @@
+
+
+% nnUNetv2 
+@misc{nnUNetv2,
+      title={nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation}, 
+      author={Fabian Isensee and Tassilo Wald and Constantin Ulrich and Michael Baumgartner and Saikat Roy and Klaus Maier-Hein and Paul F. Jaeger},
+      year={2024},
+      eprint={2404.09556},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2404.09556}, 
+}
+
+% SAM2-UNet
+@article{Xiong_2026,
+   title={SAM2-UNet: segment anything 2 makes strong encoder for natural and medical image segmentation},
+   volume={4},
+   ISSN={2731-9008},
+   url={http://dx.doi.org/10.1007/s44267-025-00106-w},
+   DOI={10.1007/s44267-025-00106-w},
+   number={1},
+   journal={Visual Intelligence},
+   publisher={Springer Science and Business Media LLC},
+   author={Xiong, Xinyu and Wu, Zihuang and Tan, Shuangyi and Li, Wenxue and Tang, Feilong and Chen, Ying and Li, Siying and Ma, Jie and Li, Guanbin},
+   year={2026},
+   month=jan }
+
+
+% Multicenter FCD segmentation study
+@article{MultiFCDSeg,
+author = {Kersting, Lennart N. and Walger, Lennart and Bauer, Tobias and Gnatkovsky, Vadym and Schuch, Fabiane and David, Bastian and Neuhaus, Elisabeth and Keil, Fee and Tietze, Anna and Rosenow, Felix and Kaindl, Angela M. and Hattingen, Elke and Huppertz, Hans-Jürgen and Radbruch, Alexander and Surges, Rainer and Rüber, Theodor},
+title = {Detection of focal cortical dysplasia: Development and multicentric evaluation of artificial intelligence models},
+journal = {Epilepsia},
+volume = {66},
+number = {4},
+pages = {1165-1176},
+keywords = {computer-aided detection, epilepsy, lesion detection, model comparison, MRI},
+doi = {https://doi.org/10.1111/epi.18240},
+url = {https://onlinelibrary.wiley.com/doi/abs/10.1111/epi.18240},
+eprint = {https://onlinelibrary.wiley.com/doi/pdf/10.1111/epi.18240},
+abstract = {Abstract Objective Focal cortical dysplasia (FCD) is a common cause of drug-resistant focal epilepsy but can be challenging to detect visually on magnetic resonance imaging. Three artificial intelligence models for automated FCD detection are publicly available (MAP18, deepFCD, MELD) but have only been compared on single-center data. Our first objective is to compare them on independent multicenter test data. Additionally, we train and compare three new models and make them publicly available. Methods We retrospectively collected FCD cases from four epilepsy centers. We chose three novel models that take two-dimensional (2D) slices (2D-nnUNet), 2.5D slices (FastSurferCNN), and large 3D patches (3D-nnUNet) as inputs and trained them on a subset of Bonn data. As core evaluation metrics, we used voxel-level Dice similarity coefficient (DSC), cluster-level F1 score, subject-level detection rate, and specificity. Results We collected 329 subjects, 244 diagnosed with FCD (27.7 ± 14.4 years old, 54\% male) and 85 healthy controls (7.1 ± 2.4 years old, 51\% female). We used 118 subjects for model training and kept the remaining subjects as an independent test set. 3D-nnUNet achieved the highest F1 score of .58, the highest DSC of .36 (95\% confidence interval [CI] = .30–.41), a detection rate of 55\%, and a specificity of 86\%. deepFCD showed the highest detection rate (82\%) but had the lowest specificity (0\%) and cluster-level precision (.03, 95\% CI = .03–.04, F1 score = .07). MELD showed the least performance variation across centers, with detection rates between 46\% and 54\%. Significance This study shows the variance in performance for FCD detection models in a multicenter dataset. The two models with 3D input data showed the highest sensitivity. The 2D models performed worse than all other models, suggesting that FCD detection requires 3D data. The greatly improved precision of 3D-nnUNet may make it a sensible choice to aid FCD detection.},
+year = {2025}
+}
+
+
+% MedSAM2 
+@misc{MedSAM2,
+      title={Medical SAM 2: Segment medical images as video via Segment Anything Model 2}, 
+      author={Jiayuan Zhu and Abdullah Hamdi and Yunli Qi and Yueming Jin and Junde Wu},
+      year={2024},
+      eprint={2408.00874},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2408.00874}, 
+}
+
+
+% Retrospective histopathological study of 232 chinese children who underwent surgical intervention
+@article{HistoChildren,
+author = {Kun, Yao and Zejun, Duan and Jian, Zhou and Feng, Zhai and Changqing, Liu and Xueling, Qi},
+title = {Surgical histopathologic findings of 232 Chinese children cases with drug-resistant seizures},
+journal = {Brain and Behavior},
+volume = {10},
+number = {4},
+pages = {e01565},
+keywords = {drug-resistant seizures, focal cortical dysplasia, histopathologic findings, seizure outcome},
+doi = {https://doi.org/10.1002/brb3.1565},
+url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/brb3.1565},
+eprint = {https://onlinelibrary.wiley.com/doi/pdf/10.1002/brb3.1565},
+abstract = {Abstract Objectives The drug-resistant seizures are characterized by frequent and severe onset of seizures in childhood. There is only little literature had extensively explored the types of pathological brain damage in Chinese children cases. The present study aims to investigate the histopathologic findings and seizure outcomes of drug-resistant seizures in cases of 0–14-year-old children. Materials and Methods About 232 children cases were retrospectively who underwent epilepsy surgery. The medical records, onset age, age of surgery, disease course, seizure type, pathological reports, and seizure outcomes of these patients were retrospectively analyzed. Results The most common categories were malformations of cortical development (focal cortical dysplasia (FCD) was the most common type (94.36\%, 67/71), found in 30.60\% of the patients, tumors in 18.11\%, glial scar in 12.50\%, and encephalitis in 11.63\%). It was found that the effective seizure outcome of FCD cases with shorter duration of epilepsy (<2 years, 87.23\%) was better than that with longer duration (≥2 years, 60.00\%) and the difference was statistically significant (χ2 = 4.76, p < .05). Patients with FCD I, FCD II, and tumor showed the relatively better postsurgical seizure outcome than patients with other pathological types. Conclusion The malformations of cortical development (MCD) (most FCD) were the most common pathological type for children cases in China with drug-resistant seizures. It was speculated further that the FCD patients with shorter duration of epilepsy before surgery seem to have a higher ratio of being seizure-free after surgery.},
+year = {2020}
+}
+
+% 3 lesion types review, appearance in MRI
+@article{Urbach2021,
+  title = {MRI of focal cortical dysplasia},
+  volume = {64},
+  ISSN = {1432-1920},
+  url = {http://dx.doi.org/10.1007/s00234-021-02865-x},
+  DOI = {10.1007/s00234-021-02865-x},
+  number = {3},
+  journal = {Neuroradiology},
+  publisher = {Springer Science and Business Media LLC},
+  author = {Urbach,  Horst and Kellner,  Elias and Kremers,  Nico and Bl\"{u}mcke,  Ingmar and Demerath,  Theo},
+  year = {2021},
+  month = nov,
+  pages = {443–452}
+}
+
+% European multicenter histopathological analysis of lesions
+@article{Blumcke2017,
+  title = {Histopathological Findings in Brain Tissue Obtained during Epilepsy Surgery},
+  volume = {377},
+  ISSN = {1533-4406},
+  url = {http://dx.doi.org/10.1056/NEJMoa1703784},
+  DOI = {10.1056/nejmoa1703784},
+  number = {17},
+  journal = {New England Journal of Medicine},
+  publisher = {Massachusetts Medical Society},
+  author = {Blumcke,  Ingmar and Spreafico,  Roberto and Haaker,  Gerrit and Coras,  Roland and Kobow,  Katja and Bien,  Christian G. and Pf\"{a}fflin,  Margarete and Elger,  Christian and Widman,  Guido and Schramm,  Johannes and Becker,  Albert and Braun,  Kees P. and Leijten,  Frans and Baayen,  Johannes C. and Aronica,  Eleonora and Chassoux,  Francine and Hamer,  Hajo and Stefan,  Hermann and R\"{o}ssler,  Karl and Thom,  Maria and Walker,  Matthew C. and Sisodiya,  Sanjay M. and Duncan,  John S. and McEvoy,  Andrew W. and Pieper,  Tom and Holthausen,  Hans and Kudernatsch,  Manfred and Meencke,  H. Joachim and Kahane,  Philippe and Schulze-Bonhage,  Andreas and Zentner,  Josef and Heiland,  Dieter H. and Urbach,  Horst and Steinhoff,  Bernhard J. and Bast,  Thomas and Tassi,  Laura and Lo Russo,  Giorgio and \"{O}zkara,  Cigdem and Oz,  Buge and Krsek,  Pavel and Vogelgesang,  Silke and Runge,  Uwe and Lerche,  Holger and Weber,  Yvonne and Honavar,  Mrinalini and Pimentel,  José and Arzimanoglou,  Alexis and Ulate-Campos,  Adriana and Noachtar,  Soheyl and Hartl,  Elisabeth and Schijns,  Olaf and Guerrini,  Renzo and Barba,  Carmen and Jacques,  Thomas S. and Cross,  J. Helen and Feucht,  Martha and M\"{u}hlebner,  Angelika and Grunwald,  Thomas and Trinka,  Eugen and Winkler,  Peter A. and Gil-Nagel,  Antonio and Toledano Delgado,  Rafael and Mayer,  Thomas and Lutz,  Martin and Zountsas,  Basilios and Garganis,  Kyriakos and Rosenow,  Felix and Hermsen,  Anke and von Oertzen,  Tim J. and Diepgen,  Thomas L. and Avanzini,  Giuliano},
+  year = {2017},
+  month = oct,
+  pages = {1648–1656}
+}
+
+
+% European multicenter retrospective cohort study
+@article{Lamberink2020,
+  title = {Seizure outcome and use of antiepileptic drugs after epilepsy surgery according to histopathological diagnosis: a retrospective multicentre cohort study},
+  volume = {19},
+  ISSN = {1474-4422},
+  url = {http://dx.doi.org/10.1016/S1474-4422(20)30220-9},
+  DOI = {10.1016/s1474-4422(20)30220-9},
+  number = {9},
+  journal = {The Lancet Neurology},
+  publisher = {Elsevier BV},
+  author = {Lamberink,  Herm J and Otte,  Willem M and Bl\"{u}mcke,  Ingmar and Braun,  Kees P J and Aichholzer,  Martin and Amorim,  Isabel and Aparicio,  Javier and Aronica,  Eleonora and Arzimanoglou,  Alexis and Barba,  Carmen and Beck,  J\"{u}rgen and Becker,  Albert and Beckervordersandforth,  Jan C and Bien,  Christian G and Bl\"{u}mcke,  Ingmar and Bodi,  Istvan and Braun,  Kees PJ and Catenoix,  Helene and Chassoux,  Francine and Chipaux,  Mathilde and Cloppenborg,  Thomas and Coras,  Roland and Cross,  J Helen and De Palma,  Luca and De Tisi,  Jane and Deleo,  Francesco and Devaux,  Bertrand and Di Gennaro,  Giancarlo and Dorfm\"{u}ller,  Georg and Duncan,  John S and Elger,  Christian and Ernst,  Katharina and Esposito,  Vincenzo and Feucht,  Martha and Gadze,  Zeljka Petelin and Garbelli,  Rita and Geleijns,  Karin and Gil-Nagel,  Antonio and Grote,  Alexander and Grunwald,  Thomas and Guerrini,  Renzo and Hamer,  Hajo and Honavar,  Mrinalini and Jacques,  Thomas S and Jakovcevic,  Antonia and Jutila,  Leena and Kalina,  Adam and K\"{a}lvi\"{a}inen,  Reetta and Klein,  Karl Martin and Koenig,  Kristina and Krsek,  Pavel and Kudernatsch,  Manfred and Kudr,  Martin and Lamberink,  Herm J and Malmgren,  Kristina and Marusic,  Petr and Melikyan,  Armen and Menzler,  Katja and Noachtar,  Soheyl and Otte,  Willem M and \"{O}zkara,  undefinediğdem and Pieper,  Tom and Pimentel,  Jose and Raicevic,  Savo and Rheims,  Sylvain and Ribeiro,  Joana and Rosenow,  Felix and R\"{o}ssler,  Karl and Rydenhag,  Bertil and Sales,  Francisco and San Antonio-Arce,  Victoria and Schaller,  Karl Lothar and Schijns,  Olaf and Scholl,  Theresa and Schramm,  Johannes and Schulze-Bonhage,  Andreas and Sciot,  Raf and Seeck,  Margitta and Shishkina,  Lyudmila and Sokic,  Dragoslav and Specchio,  Nicola and Theys,  Tom and Thom,  Maria and Delgado,  Rafael Toledano and Toulouse,  Joseph and Uzan,  Mustafa and van Loon,  Johannes and Van Paesschen,  Wim and von Oertzen,  Tim J and Jansen,  Floor and Leijten,  Frans and van Rijen,  Peter and Spliet,  Wim GM and M\"{u}hlebner,  Angelika and Kasper,  Burkhard S and Fauser,  Susanne and Polster,  Tilman and Kalbhenn,  Thilo and Delev,  Daniel and McEvoy,  Andrew and Miserocchi,  Anna and Landré,  Elisabeth and Turak,  Bares and Varlet,  Pascale and Ferrand-Sorbets,  Sarah and Fohlen,  Martine and Bulteau,  Christine and Edelvik,  Anna and Shah,  Mukesch J and Scheiwe,  Christian and Delicado,  Eva Gutierrez and Tisdall,  Martin and Eltze,  Christin and Akkol,  Serdar and Deniz,  Kaancan and Oz,  Buge and Holthausen,  Hans and Hartlieb,  Till and Staudt,  Martin and Casciato,  Sara and Quarato,  Pier P and Giangaspero,  Felice and Streichenberger,  Nathalie and Guenot,  Marc and Isnard,  Jean and Valentijn,  Antonio and Chang,  Amanda and Mullatti,  Nandini and Zamecnik,  Josef and Zarubova,  Jana and Tomasek,  Martin and Immonen,  Arto and Saarela,  Anni and Rauramaa,  Tuomas and Lobrinus,  Johannes A and Egervari,  Kristof and Momjian,  Shahan and Harti,  Elisabeth and Lohr,  Hannah and Kroell,  Judith and Vermeulen,  Lynn and Cleeren,  Evy and Vlasov,  Pavel and Kozlova,  Antonia and Vorobyev,  Alexey and Goeppel,  Gudrun and Samueli,  Sharon and Czech,  Thomas and Hainfellner,  Johannes and Puttinger,  Gertraud and Schwarz,  Gabriele and Stefanits,  Harald and Weis,  Serge and Spreafico,  Roberto and Villani,  Flavio and Rossini,  Laura and Hermsen,  Anke and Knake,  Susanne and Nimsky,  Christopher and Carl,  Barbara and Belohlavkova,  Anezka and Benova,  Barbora and Bisschop,  Jeroen and Colon,  Albert and van Kranen-Mastenbroek,  Vivianne and Rouhl,  Rob PW and Hoogland,  Govert and Rumiá,  Jordi and Ramírez-Camacho,  Alia and Candela-Cantó,  Santiago and Ostrowsky-Coste,  Karine and Panagiotakaki,  Eleni and Montavont,  Alexandra and Kosal,  Pascale Keo and Gokce-Samar,  Zeynep and Milleret,  Clara and Buccoliero,  Anna M and Giordano,  Flavio and Sulentic,  Vlatko and Mrak,  Goran and Desnica,  Andrej and CarfíPavia,  Giusy and De Benedictis,  Alessandro and Marras,  Carlo E and Bascarevic,  Vladimir and Vojvodic,  Nikola and Ristic,  Aleksandar and Rebelo,  Olinda and Aledo-Serrano,  Angel and Garcia-Morales,  Irene and Anciones,  Carla},
+  year = {2020},
+  month = sep,
+  pages = {748–757}
+}
+
+% Localization is important
+@article{Tassi2002,
+  title = {Focal cortical dysplasia: neuropathological subtypes,  EEG,  neuroimaging and surgical outcome},
+  volume = {125},
+  ISSN = {1460-2156},
+  url = {http://dx.doi.org/10.1093/brain/awf175},
+  DOI = {10.1093/brain/awf175},
+  number = {8},
+  journal = {Brain},
+  publisher = {Oxford University Press (OUP)},
+  author = {Tassi,  L.},
+  year = {2002},
+  month = aug,
+  pages = {1719–1732}
+}
+
+% MRI most important modality
+@article{Guerrini2015,
+  title = {Diagnostic methods and treatment options for focal cortical dysplasia},
+  volume = {56},
+  ISSN = {1528-1167},
+  url = {http://dx.doi.org/10.1111/epi.13200},
+  DOI = {10.1111/epi.13200},
+  number = {11},
+  journal = {Epilepsia},
+  publisher = {Wiley},
+  author = {Guerrini,  Renzo and Duchowny,  Michael and Jayakar,  Prasanna and Krsek,  Pavel and Kahane,  Philippe and Tassi,  Laura and Melani,  Federico and Polster,  Tilman and Andre,  Véronique M. and Cepeda,  Carlos and Krueger,  Darcy A. and Cross,  J. Helen and Spreafico,  Roberto and Cosottini,  Mirco and Gotman,  Jean and Chassoux,  Francine and Ryvlin,  Philippe and Bartolomei,  Fabrice and Bernasconi,  Andrea and Stefan,  Hermann and Miller,  Ian and Devaux,  Bertrand and Najm,  Imad and Giordano,  Flavio and Vonck,  Kristl and Barba,  Carmen and Blumcke,  Ingmar},
+  year = {2015},
+  month = oct,
+  pages = {1669–1686}
+}
+
+
+% MAP18
+@article{David2021,
+  title = {External validation of automated focal cortical dysplasia detection using morphometric analysis},
+  volume = {62},
+  ISSN = {1528-1167},
+  url = {http://dx.doi.org/10.1111/epi.16853},
+  DOI = {10.1111/epi.16853},
+  number = {4},
+  journal = {Epilepsia},
+  publisher = {Wiley},
+  author = {David,  Bastian and Kr\"{o}ll‐Seger,  Judith and Schuch,  Fabiane and Wagner,  Jan and Wellmer,  J\"{o}rg and Woermann,  Friedrich and Oehl,  Bernhard and Van Paesschen,  Wim and Breyer,  Tobias and Becker,  Albert and Vatter,  Hartmut and Hattingen,  Elke and Urbach,  Horst and Weber,  Bernd and Surges,  Rainer and Elger,  Christian Erich and Huppertz,  Hans‐J\"{u}rgen and R\"{u}ber,  Theodor},
+  year = {2021},
+  month = feb,
+  pages = {1005–1021}
+}
+
+% MELD
+@article{Spitzer2022,
+  title = {Interpretable surface-based detection of focal cortical dysplasias: a Multi-centre Epilepsy Lesion Detection study},
+  volume = {145},
+  ISSN = {1460-2156},
+  url = {http://dx.doi.org/10.1093/brain/awac224},
+  DOI = {10.1093/brain/awac224},
+  number = {11},
+  journal = {Brain},
+  publisher = {Oxford University Press (OUP)},
+  author = {Spitzer,  Hannah and Ripart,  Mathilde and Whitaker,  Kirstie and D’Arco,  Felice and Mankad,  Kshitij and Chen,  Andrew A and Napolitano,  Antonio and De Palma,  Luca and De Benedictis,  Alessandro and Foldes,  Stephen and Humphreys,  Zachary and Zhang,  Kai and Hu,  Wenhan and Mo,  Jiajie and Likeman,  Marcus and Davies,  Shirin and G\"{u}ttler,  Christopher and Lenge,  Matteo and Cohen,  Nathan T and Tang,  Yingying and Wang,  Shan and Chari,  Aswin and Tisdall,  Martin and Bargallo,  Nuria and Conde-Blanco,  Estefanía and Pariente,  Jose Carlos and Pascual-Diaz,  Sa\"{u}l and Delgado-Martínez,  Ignacio and Pérez-Enríquez,  Carmen and Lagorio,  Ilaria and Abela,  Eugenio and Mullatti,  Nandini and O’Muircheartaigh,  Jonathan and Vecchiato,  Katy and Liu,  Yawu and Caligiuri,  Maria Eugenia and Sinclair,  Ben and Vivash,  Lucy and Willard,  Anna and Kandasamy,  Jothy and McLellan,  Ailsa and Sokol,  Drahoslav and Semmelroch,  Mira and Kloster,  Ane G and Opheim,  Giske and Ribeiro,  Letícia and Yasuda,  Clarissa and Rossi-Espagnet,  Camilla and Hamandi,  Khalid and Tietze,  Anna and Barba,  Carmen and Guerrini,  Renzo and Gaillard,  William Davis and You,  Xiaozhen and Wang,  Irene and González-Ortiz,  Sofía and Severino,  Mariasavina and Striano,  Pasquale and Tortora,  Domenico and K\"{a}lvi\"{a}inen,  Reetta and Gambardella,  Antonio and Labate,  Angelo and Desmond,  Patricia and Lui,  Elaine and O’Brien,  Terence and Shetty,  Jay and Jackson,  Graeme and Duncan,  John S and Winston,  Gavin P and Pinborg,  Lars H and Cendes,  Fernando and Theis,  Fabian J and Shinohara,  Russell T and Cross,  J Helen and Baldeweg,  Torsten and Adler,  Sophie and Wagstyl,  Konrad},
+  year = {2022},
+  month = aug,
+  pages = {3859–3871}
+}
+
+% deepFCD
+@article{Gill2021,
+  title = {Multicenter Validation of a Deep Learning Detection Algorithm for Focal Cortical Dysplasia},
+  volume = {97},
+  ISSN = {1526-632X},
+  url = {http://dx.doi.org/10.1212/WNL.0000000000012698},
+  DOI = {10.1212/wnl.0000000000012698},
+  number = {16},
+  journal = {Neurology},
+  publisher = {Ovid Technologies (Wolters Kluwer Health)},
+  author = {Gill,  Ravnoor Singh and Lee,  Hyo-Min and Caldairou,  Benoit and Hong,  Seok-Jun and Barba,  Carmen and Deleo,  Francesco and D’Incerti,  Ludovico and Mendes Coelho,  Vanessa Cristina and Lenge,  Matteo and Semmelroch,  Mira and Schrader,  Dewi Victoria and Bartolomei,  Fabrice and Guye,  Maxime and Schulze-Bonhage,  Andreas and Urbach,  Horst and Cho,  Kyoo Ho and Cendes,  Fernando and Guerrini,  Renzo and Jackson,  Graeme and Hogan,  R. Edward and Bernasconi,  Neda and Bernasconi,  Andrea},
+  year = {2021},
+  month = oct 
+}
+
+% DINOv2
+@misc{DINOv2,
+      title={DINOv2: Learning Robust Visual Features without Supervision}, 
+      author={Maxime Oquab and Timothée Darcet and Théo Moutakanni and Huy Vo and Marc Szafraniec and Vasil Khalidov and Pierre Fernandez and Daniel Haziza and Francisco Massa and Alaaeldin El-Nouby and Mahmoud Assran and Nicolas Ballas and Wojciech Galuba and Russell Howes and Po-Yao Huang and Shang-Wen Li and Ishan Misra and Michael Rabbat and Vasu Sharma and Gabriel Synnaeve and Hu Xu and Hervé Jegou and Julien Mairal and Patrick Labatut and Armand Joulin and Piotr Bojanowski},
+      year={2024},
+      eprint={2304.07193},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2304.07193}, 
+}
+
+% SAM2
+@misc{SAM2,
+      title={SAM 2: Segment Anything in Images and Videos}, 
+      author={Nikhila Ravi and Valentin Gabeur and Yuan-Ting Hu and Ronghang Hu and Chaitanya Ryali and Tengyu Ma and Haitham Khedr and Roman Rädle and Chloe Rolland and Laura Gustafson and Eric Mintun and Junting Pan and Kalyan Vasudev Alwala and Nicolas Carion and Chao-Yuan Wu and Ross Girshick and Piotr Dollár and Christoph Feichtenhofer},
+      year={2024},
+      eprint={2408.00714},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2408.00714}, 
+}
+
+% GPT3 paper 
+@misc{GPT3,
+      title={Language Models are Few-Shot Learners}, 
+      author={Tom B. Brown and Benjamin Mann and Nick Ryder and Melanie Subbiah and Jared Kaplan and Prafulla Dhariwal and Arvind Neelakantan and Pranav Shyam and Girish Sastry and Amanda Askell and Sandhini Agarwal and Ariel Herbert-Voss and Gretchen Krueger and Tom Henighan and Rewon Child and Aditya Ramesh and Daniel M. Ziegler and Jeffrey Wu and Clemens Winter and Christopher Hesse and Mark Chen and Eric Sigler and Mateusz Litwin and Scott Gray and Benjamin Chess and Jack Clark and Christopher Berner and Sam McCandlish and Alec Radford and Ilya Sutskever and Dario Amodei},
+      year={2020},
+      eprint={2005.14165},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2005.14165}, 
+}
+
+% COD
+@article{Fan_2022,
+   title={Concealed Object Detection},
+   volume={44},
+   ISSN={1939-3539},
+   url={http://dx.doi.org/10.1109/TPAMI.2021.3085766},
+   DOI={10.1109/tpami.2021.3085766},
+   number={10},
+   journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+   publisher={Institute of Electrical and Electronics Engineers (IEEE)},
+   author={Fan, Deng-Ping and Ji, Ge-Peng and Cheng, Ming-Ming and Shao, Ling},
+   year={2022},
+   month=oct, pages={6024–6042}
+   }
+
+
+
+% IDEAS dataset publication
+@misc{IdeasPub,
+      title={The Imaging Database for Epilepsy And Surgery (IDEAS)}, 
+      author={Peter N. Taylor and Yujiang Wang and Callum Simpson and Vytene Janiukstyte and Jonathan Horsley and Karoline Leiberg and Beth Little and Harry Clifford and Sophie Adler and Sjoerd B. Vos and Gavin P Winston and Andrew W McEvoy and Anna Miserocchi and Jane de Tisi and John S Duncan},
+      year={2024},
+      eprint={2406.06731},
+      archivePrefix={arXiv},
+      primaryClass={q-bio.NC},
+      url={https://arxiv.org/abs/2406.06731}, 
+}
+
+% Openneuro IDEAS dataset
+@misc{OpenneuroIdeas,
+  doi = {10.18112/OPENNEURO.DS005602.V1.0.0},
+  url = {https://openneuro.org/datasets/ds005602/versions/1.0.0},
+  author = {Taylor,  Peter N. and {Yujiang Wang} and Simpson,  Callum and {Vytene Janiukstyte} and Horsley,  Jonathan and Leiberg,  Karoline and Little,  Beth and Clifford,  Harry and Adler,  Sophie and Vos,  Sjoerd B. and Winston,  Gavin P and McEvoy,  Andrew W and Miserocchi,  Anna and De Tisi,  Jane and Duncan,  John S},
+  title = {The Imaging Database for Epilepsy And Surgery (IDEAS)},
+  publisher = {Openneuro},
+  year = {2024}
+}
+
+% Bonn FCD dataset publication
+@article{Schuch2023,
+  title = {An open presurgery MRI dataset of people with epilepsy and focal cortical dysplasia type II},
+  volume = {10},
+  ISSN = {2052-4463},
+  url = {http://dx.doi.org/10.1038/s41597-023-02386-7},
+  DOI = {10.1038/s41597-023-02386-7},
+  number = {1},
+  journal = {Scientific Data},
+  publisher = {Springer Science and Business Media LLC},
+  author = {Schuch,  Fabiane and Walger,  Lennart and Schmitz,  Matthias and David,  Bastian and Bauer,  Tobias and Harms,  Antonia and Fischbach,  Laura and Schulte,  Freya and Schidlowski,  Martin and Reiter,  Johannes and Bitzer,  Felix and von Wrede,  Randi and Rácz,  Atilla and Baumgartner,  Tobias and Borger,  Valeri and Schneider,  Matthias and Flender,  Achim and Becker,  Albert and Vatter,  Hartmut and Weber,  Bernd and Specht-Riemenschneider,  Louisa and Radbruch,  Alexander and Surges,  Rainer and R\"{u}ber,  Theodor},
+  year = {2023},
+  month = jul 
+}
+
+% Openneuro dataset Bonn FCDs
+@misc{OpenneuroBonn,
+  doi = {10.18112/OPENNEURO.DS004199.V1.0.2},
+  url = {https://openneuro.org/datasets/ds004199/versions/1.0.2},
+  author = {Schuch,  Fabiane and Walger,  Lennart and Schmitz,  Matthias and R\"{u}ber,  Theodor},
+  title = {The Bonn Open Presurgery MRI Dataset of people with epilepsy and focal cortical dysplasia type II},
+  publisher = {Openneuro},
+  year = {2023}
+}
+
+% Receptive field blocks
+@misc{liu2018receptivefieldblocknet,
+      title={Receptive Field Block Net for Accurate and Fast Object Detection}, 
+      author={Songtao Liu and Di Huang and Yunhong Wang},
+      year={2018},
+      eprint={1711.07767},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/1711.07767}, 
+}
+
+% 0.22 Threshold
+@article{Walger2024,
+  title = {A Quantitative Comparison Between Human and Artificial Intelligence in the Detection of Focal Cortical Dysplasia},
+  volume = {60},
+  ISSN = {0020-9996},
+  url = {http://dx.doi.org/10.1097/RLI.0000000000001125},
+  DOI = {10.1097/rli.0000000000001125},
+  number = {4},
+  journal = {Investigative Radiology},
+  publisher = {Ovid Technologies (Wolters Kluwer Health)},
+  author = {Walger,  Lennart and Bauer,  Tobias and K\"{u}gler,  David and Schmitz,  Matthias H. and Schuch,  Fabiane and Arendt,  Christophe and Baumgartner,  Tobias and Birkenheier,  Johannes and Borger,  Valeri and Endler,  Christoph and Grau,  Franziska and Immanuel,  Christian and K\"{o}lle,  Markus and Kupczyk,  Patrick and Lakghomi,  Asadeh and Mackert,  Sarah and Neuhaus,  Elisabeth and Nordsiek,  Julia and Odenthal,  Anna-Maria and Dague,  Karmele Olaciregui and Ostermann,  Laura and Pukropski,  Jan and Racz,  Attila and von der Ropp,  Klaus and Schmeel,  Frederic Carsten and Schrader,  Felix and Sitter,  Aileen and Unruh-Pinheiro,  Alexander and Voigt,  Marilia and Vychopen,  Martin and von Wedel,  Philip and von Wrede,  Randi and Attenberger,  Ulrike and Vatter,  Hartmut and Philipsen,  Alexandra and Becker,  Albert and Reuter,  Martin and Hattingen,  Elke and Sander,  Josemir W. and Radbruch,  Alexander and Surges,  Rainer and R\"{u}ber,  Theodor},
+  year = {2024},
+  month = oct,
+  pages = {253–259}
+}
+
+
+% MRI noise not normally distributed
+
+@article{Gudbjartsson1995,
+  title = {The rician distribution of noisy mri data},
+  volume = {34},
+  ISSN = {1522-2594},
+  url = {http://dx.doi.org/10.1002/mrm.1910340618},
+  DOI = {10.1002/mrm.1910340618},
+  number = {6},
+  journal = {Magnetic Resonance in Medicine},
+  publisher = {Wiley},
+  author = {Gudbjartsson,  HáKon and Patz,  Samuel},
+  year = {1995},
+  month = dec,
+  pages = {910–914}
+}
+
+% pytorch
+@misc{pytorch,
+      title={PyTorch: An Imperative Style, High-Performance Deep Learning Library}, 
+      author={Adam Paszke and Sam Gross and Francisco Massa and Adam Lerer and James Bradbury and Gregory Chanan and Trevor Killeen and Zeming Lin and Natalia Gimelshein and Luca Antiga and Alban Desmaison and Andreas Köpf and Edward Yang and Zach DeVito and Martin Raison and Alykhan Tejani and Sasank Chilamkurthy and Benoit Steiner and Lu Fang and Junjie Bai and Soumith Chintala},
+      year={2019},
+      eprint={1912.01703},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/1912.01703}, 
+}
+
+% Tensorflow
+
+@misc{tensorflow,
+      title={TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems}, 
+      author={Martín Abadi and Ashish Agarwal and Paul Barham and Eugene Brevdo and Zhifeng Chen and Craig Citro and Greg S. Corrado and Andy Davis and Jeffrey Dean and Matthieu Devin and Sanjay Ghemawat and Ian Goodfellow and Andrew Harp and Geoffrey Irving and Michael Isard and Yangqing Jia and Rafal Jozefowicz and Lukasz Kaiser and Manjunath Kudlur and Josh Levenberg and Dan Mane and Rajat Monga and Sherry Moore and Derek Murray and Chris Olah and Mike Schuster and Jonathon Shlens and Benoit Steiner and Ilya Sutskever and Kunal Talwar and Paul Tucker and Vincent Vanhoucke and Vijay Vasudevan and Fernanda Viegas and Oriol Vinyals and Pete Warden and Martin Wattenberg and Martin Wicke and Yuan Yu and Xiaoqiang Zheng},
+      year={2016},
+      eprint={1603.04467},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/1603.04467}, 
+}
+
+% Numpy
+@Article{         numpy,
+ title         = {Array programming with {NumPy}},
+ author        = {Charles R. Harris and K. Jarrod Millman and St{\'{e}}fan J.
+                 van der Walt and Ralf Gommers and Pauli Virtanen and David
+                 Cournapeau and Eric Wieser and Julian Taylor and Sebastian
+                 Berg and Nathaniel J. Smith and Robert Kern and Matti Picus
+                 and Stephan Hoyer and Marten H. van Kerkwijk and Matthew
+                 Brett and Allan Haldane and Jaime Fern{\'{a}}ndez del
+                 R{\'{i}}o and Mark Wiebe and Pearu Peterson and Pierre
+                 G{\'{e}}rard-Marchant and Kevin Sheppard and Tyler Reddy and
+                 Warren Weckesser and Hameer Abbasi and Christoph Gohlke and
+                 Travis E. Oliphant},
+ year          = {2020},
+ month         = sep,
+ journal       = {Nature},
+ volume        = {585},
+ number        = {7825},
+ pages         = {357--362},
+ doi           = {10.1038/s41586-020-2649-2},
+ publisher     = {Springer Science and Business Media {LLC}},
+ url           = {https://doi.org/10.1038/s41586-020-2649-2}
+}
+
+% Nibabel
+@misc{nibabel,
+  doi = {10.5281/zenodo.591597},
+  url = {https://zenodo.org/doi/10.5281/zenodo.591597},
+  author = {Brett, Matthew and Markiewicz, Christopher J. and Hanke, Michael and others},
+  keywords = {neuroimaging},
+  title = {nipy/nibabel: 5.3.3},
+  publisher = {Zenodo},
+  year = {2025}
+}
+
+% MONAI
+@misc{monai,
+      title={MONAI: An open-source framework for deep learning in healthcare}, 
+      author={M. Jorge Cardoso and Wenqi Li and Richard Brown and Nic Ma and Eric Kerfoot and Yiheng Wang and Benjamin Murrey and Andriy Myronenko and Can Zhao and Dong Yang and Vishwesh Nath and Yufan He and Ziyue Xu and Ali Hatamizadeh and Andriy Myronenko and Wentao Zhu and Yun Liu and Mingxin Zheng and Yucheng Tang and Isaac Yang and Michael Zephyr and Behrooz Hashemian and Sachidanand Alle and Mohammad Zalbagi Darestani and Charlie Budd and Marc Modat and Tom Vercauteren and Guotai Wang and Yiwen Li and Yipeng Hu and Yunguan Fu and Benjamin Gorman and Hans Johnson and Brad Genereaux and Barbaros S. Erdal and Vikash Gupta and Andres Diaz-Pinto and Andre Dourson and Lena Maier-Hein and Paul F. Jaeger and Michael Baumgartner and Jayashree Kalpathy-Cramer and Mona Flores and Justin Kirby and Lee A. D. Cooper and Holger R. Roth and Daguang Xu and David Bericat and Ralf Floca and S. Kevin Zhou and Haris Shuaib and Keyvan Farahani and Klaus H. Maier-Hein and Stephen Aylward and Prerna Dogra and Sebastien Ourselin and Andrew Feng},
+      year={2022},
+      eprint={2211.02701},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2211.02701}, 
+}
+
+% ANTs
+@article{ants,
+  title = {The ANTsX ecosystem for quantitative biological and medical imaging},
+  volume = {11},
+  ISSN = {2045-2322},
+  url = {http://dx.doi.org/10.1038/s41598-021-87564-6},
+  DOI = {10.1038/s41598-021-87564-6},
+  number = {1},
+  journal = {Scientific Reports},
+  publisher = {Springer Science and Business Media LLC},
+  author = {Tustison,  Nicholas J. and Cook,  Philip A. and Holbrook,  Andrew J. and Johnson,  Hans J. and Muschelli,  John and Devenyi,  Gabriel A. and Duda,  Jeffrey T. and Das,  Sandhitsu R. and Cullen,  Nicholas C. and Gillen,  Daniel L. and Yassa,  Michael A. and Stone,  James R. and Gee,  James C. and Avants,  Brian B.},
+  year = {2021},
+  month = apr 
+}
+
+% HD-BET
+@article{hd-bet,
+  title = {Automated brain extraction of multisequence MRI using artificial neural networks},
+  volume = {40},
+  ISSN = {1097-0193},
+  url = {http://dx.doi.org/10.1002/hbm.24750},
+  DOI = {10.1002/hbm.24750},
+  number = {17},
+  journal = {Human Brain Mapping},
+  publisher = {Wiley},
+  author = {Isensee,  Fabian and Schell,  Marianne and Pflueger,  Irada and Brugnara,  Gianluca and Bonekamp,  David and Neuberger,  Ulf and Wick,  Antje and Schlemmer,  Heinz‐Peter and Heiland,  Sabine and Wick,  Wolfgang and Bendszus,  Martin and Maier‐Hein,  Klaus H. and Kickingereder,  Philipp},
+  year = {2019},
+  month = aug,
+  pages = {4952–4964}
+}
+
+% Matplotlib
+@Article{matplotlib,
+  Author    = {Hunter, J. D.},
+  Title     = {Matplotlib: A 2D graphics environment},
+  Journal   = {Computing in Science \& Engineering},
+  Volume    = {9},
+  Number    = {3},
+  Pages     = {90--95},
+  abstract  = {Matplotlib is a 2D graphics package used for Python for
+  application development, interactive scripting, and publication-quality
+  image generation across user interfaces and operating systems.},
+  publisher = {IEEE COMPUTER SOC},
+  doi       = {10.1109/MCSE.2007.55},
+  year      = 2007
+}
+
+% Pandas
+@misc{pandas,
+  doi = {10.5281/ZENODO.3509134},
+  url = {https://zenodo.org/doi/10.5281/zenodo.3509134},
+  author = {{The pandas development team}},
+  keywords = {python, data science, flexible, pandas, alignment, data analysis},
+  title = {pandas-dev/pandas: Pandas},
+  publisher = {Zenodo},
+  year = {2026},
+  copyright = {BSD 3-Clause "New" or "Revised" License}
+}
+
+%Nipype
+@misc{nipype,
+  author       = {Gorgolewski, Krzysztof J. and
+                  Esteban, Oscar and
+                  Burns, Christopher and
+                  Ziegler, Erik and
+                  Pinsard, Basile and
+                  Madison, Cindee and
+                  Waskom, Michael and
+                  Ellis, David Gage and
+                  Clark, Dav and
+                  Dayan, Michael and
+                  Manhães-Savio, Alexandre and
+                  Notter, Michael Philipp and
+                  Johnson, Hans and
+                  Dewey, Blake E and
+                  Halchenko, Yaroslav O. and
+                  Hamalainen, Carlo and
+                  Keshavan, Anisha and
+                  Clark, Daniel and
+                  Huntenburg, Julia M. and
+                  Hanke, Michael and
+                  Nichols, B. Nolan and
+                  Wassermann , Demian and
+                  Eshaghi, Arman and
+                  Markiewicz, Christopher and
+                  Varoquaux, Gael and
+                  Acland, Benjamin and
+                  Forbes, Jessica and
+                  Rokem, Ariel and
+                  Kong, Xiang-Zhen and
+                  Gramfort, Alexandre and
+                  Kleesiek, Jens and
+                  Schaefer, Alexander and
+                  Sikka, Sharad and
+                  Perez-Guevara, Martin Felipe and
+                  Glatard, Tristan and
+                  Iqbal, Shariq and
+                  Liu, Siqi and
+                  Welch, David and
+                  Sharp, Paul and
+                  Warner, Joshua and
+                  Kastman, Erik and
+                  Lampe, Leonie and
+                  Perkins, L. Nathan and
+                  Craddock, R. Cameron and
+                  Küttner, René and
+                  Bielievtsov, Dmytro and
+                  Geisler, Daniel and
+                  Gerhard, Stephan and
+                  Liem, Franziskus and
+                  Linkersdörfer, Janosch and
+                  Margulies, Daniel S. and
+                  Andberg, Sami Kristian and
+                  Stadler, Jörg and
+                  Steele, Christopher John and
+                  Broderick, William and
+                  Cooper, Gavin and
+                  Floren, Andrew and
+                  Huang, Lijie and
+                  Gonzalez, Ivan and
+                  McNamee, Daniel and
+                  Papadopoulos Orfanos, Dimitri and
+                  Pellman, John and
+                  Triplett, William and
+                  Ghosh, Satrajit},
+  title        = {Nipype: a flexible, lightweight and extensible
+                   neuroimaging data processing framework in Python.
+                   0.12.0-rc1},
+  month        = apr,
+  year         = 2016,
+  doi          = {10.5281/zenodo.50186},
+  url          = {http://dx.doi.org/10.5281/zenodo.50186}
+}
+
+% ATROPOS
+@article{Avants2014,
+  title = {The Insight ToolKit image registration framework},
+  volume = {8},
+  ISSN = {1662-5196},
+  url = {http://dx.doi.org/10.3389/fninf.2014.00044},
+  DOI = {10.3389/fninf.2014.00044},
+  journal = {Frontiers in Neuroinformatics},
+  publisher = {Frontiers Media SA},
+  author = {Avants,  Brian B. and Tustison,  Nicholas J. and Stauffer,  Michael and Song,  Gang and Wu,  Baohua and Gee,  James C.},
+  year = {2014},
+  month = apr 
+}
+
+
+@misc{Claude,
+  author = {Anthropic},
+  title = {Claude},
+  year = {2025},
+  note = {Accessed 2025--2026},
+  url = {https://claude.ai}
+}
+
+@misc{ChatGPT,
+  author = {OpenAI},
+  title = {ChatGPT},
+  year = {2025},
+  note = {Accessed 2025--2026},
+  url = {https://chat.openai.com}
+}
+
+@misc{Gemini,
+  author = {Google},
+  title = {Gemini},
+  year = {2025},
+  note = {Accessed 2025--2026},
+  url = {https://gemini.google.com}
+}
+
+% Size Bias DSC
+@article{MaierHein2024,
+  title = {Metrics reloaded: recommendations for image analysis validation},
+  volume = {21},
+  ISSN = {1548-7105},
+  url = {http://dx.doi.org/10.1038/s41592-023-02151-z},
+  DOI = {10.1038/s41592-023-02151-z},
+  number = {2},
+  journal = {Nature Methods},
+  publisher = {Springer Science and Business Media LLC},
+  author = {Maier-Hein,  Lena and Reinke,  Annika and Godau,  Patrick and Tizabi,  Minu D. and Buettner,  Florian and Christodoulou,  Evangelia and Glocker,  Ben and Isensee,  Fabian and Kleesiek,  Jens and Kozubek,  Michal and Reyes,  Mauricio and Riegler,  Michael A. and Wiesenfarth,  Manuel and Kavur,  A. Emre and Sudre,  Carole H. and Baumgartner,  Michael and Eisenmann,  Matthias and Heckmann-N\"{o}tzel,  Doreen and R\"{a}dsch,  Tim and Acion,  Laura and Antonelli,  Michela and Arbel,  Tal and Bakas,  Spyridon and Benis,  Arriel and Blaschko,  Matthew B. and Cardoso,  M. Jorge and Cheplygina,  Veronika and Cimini,  Beth A. and Collins,  Gary S. and Farahani,  Keyvan and Ferrer,  Luciana and Galdran,  Adrian and van Ginneken,  Bram and Haase,  Robert and Hashimoto,  Daniel A. and Hoffman,  Michael M. and Huisman,  Merel and Jannin,  Pierre and Kahn,  Charles E. and Kainmueller,  Dagmar and Kainz,  Bernhard and Karargyris,  Alexandros and Karthikesalingam,  Alan and Kofler,  Florian and Kopp-Schneider,  Annette and Kreshuk,  Anna and Kurc,  Tahsin and Landman,  Bennett A. and Litjens,  Geert and Madani,  Amin and Maier-Hein,  Klaus and Martel,  Anne L. and Mattson,  Peter and Meijering,  Erik and Menze,  Bjoern and Moons,  Karel G. M. and M\"{u}ller,  Henning and Nichyporuk,  Brennan and Nickel,  Felix and Petersen,  Jens and Rajpoot,  Nasir and Rieke,  Nicola and Saez-Rodriguez,  Julio and Sánchez,  Clara I. and Shetty,  Shravya and van Smeden,  Maarten and Summers,  Ronald M. and Taha,  Abdel A. and Tiulpin,  Aleksei and Tsaftaris,  Sotirios A. and Van Calster,  Ben and Varoquaux,  Gaël and J\"{a}ger,  Paul F.},
+  year = {2024},
+  month = feb,
+  pages = {195–212}
+}
+
+% Fast Surfer
+@article{Henschel_2020,
+   title={FastSurfer - A fast and accurate deep learning based neuroimaging pipeline},
+   volume={219},
+   ISSN={1053-8119},
+   url={http://dx.doi.org/10.1016/j.neuroimage.2020.117012},
+   DOI={10.1016/j.neuroimage.2020.117012},
+   journal={NeuroImage},
+   publisher={Elsevier BV},
+   author={Henschel, Leonie and Conjeti, Sailesh and Estrada, Santiago and Diers, Kersten and Fischl, Bruce and Reuter, Martin},
+   year={2020},
+   month=oct, pages={117012} }
